@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No Poverty & Zero Hunger Awareness</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #0d1117;
+      color: #f0f0f0;
+    }
+    header {
+      background-color: #12c23d;
+      color: black;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      background-color: #0f0f0f;
+      padding: 0.75rem;
+    }
+    nav a {
+      color: #12c23d;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .page {
+      display: none;
+      padding: 2rem;
+      animation: fade 0.5s ease-in-out;
+    }
+    .active {
+      display: block;
+    }
+    @keyframes fade {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    .card {
+      background-color: #161b22;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 0 10px #12c23d60;
+      max-width: 800px;
+      margin: 1rem auto;
+    }
+    input, textarea, button, select {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 0.5rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+    }
+    input, textarea, select {
+      background-color: #0d1117;
+      color: #f0f0f0;
+      border: 1px solid #12c23d;
+    }
+    button {
+      background-color: #12c23d;
+      color: #000;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #0ff060;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 3rem;
+      background-color: #0f0f0f;
+      color: #aaa;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      border: 1px solid #12c23d;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    th {
+      background-color: #12c23d;
+      color: #000;
+    }
+    .status {
+      font-weight: bold;
+    }
+    .pending { color: orange; }
+    .picked { color: yellow; }
+    .delivered { color: #12c23d; }
+    iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-radius: 1rem;
+      box-shadow: 0 0 10px #12c23d60;
+    }
+  </style>
+</head>
+<body>
+  <header>🌍 No Poverty & Zero Hunger Initiative</header>
+
+  <nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('food')">Donate Food</a>
+    <a href="#" onclick="showPage('money')">Donate Money</a>
+    <a href="#" onclick="showPage('clothes')">Donate Clothes</a>
+    <a href="#" onclick="showPage('track')">Track Deliveries</a>
+  </nav>
+
+  <!-- HOME -->
+  <div id="home" class="page active">
+    <div class="card">
+      <h2>End Poverty. End Hunger. Empower Lives.</h2>
+      <p>Join our mission to achieve <b>UN Sustainable Goals #1 (No Poverty)</b> and <b>#2 (Zero Hunger)</b>. 
+      Every small contribution — a meal, donation, or piece of clothing — brings hope to those in need.</p>
+
+      <h3>What You Can Do</h3>
+      <ul>
+        <li>Donate extra food instead of wasting it 🍛</li>
+        <li>Contribute money to support kitchens 💰</li>
+        <li>Donate clothes for those in need 👕</li>
+        <li>Volunteer your time 🤝</li>
+        <li>Track how your donation reaches families 🗺️</li>
+      </ul>
+
+      <p>Together, we can build a world where no one sleeps hungry or cold. ❤️</p>
+    </div>
+  </div>
+
+  <!-- FOOD DONATION -->
+  <div id="food" class="page">
+    <div class="card">
+      <h2>🍲 Donate Excess Food</h2>
+      <form id="foodForm">
+        <label>Full Name:</label>
+        <input type="text" required placeholder="Enter your name" />
+        <label>Contact Number:</label>
+        <input type="tel" required placeholder="Enter your phone number" />
+        <label>Food Type:</label>
+        <select required>
+          <option value="">Select</option>
+          <option>Cooked Meals</option>
+          <option>Fruits / Vegetables</option>
+          <option>Dry Groceries</option>
+          <option>Others</option>
+        </select>
+        <label>Quantity / Approx. Servings:</label>
+        <input type="text" placeholder="e.g., 20 plates, 5kg rice" />
+        <label>Pickup Address:</label>
+        <textarea rows="3" placeholder="Enter the address for pickup"></textarea>
+        <button type="submit">Submit Food Donation</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MONEY DONATION -->
+  <div id="money" class="page">
+    <div class="card">
+      <h2>💵 Donate Money</h2>
+      <form id="moneyForm">
+        <label>Full Name:</label>
+        <input type="text" required placeholder="Enter your name" />
+        <label>Email:</label>
+        <input type="email" required placeholder="Enter your email" />
+        <label>Donation Amount (₹):</label>
+        <input type="number" min="10" required placeholder="Enter amount" />
+        <label>Payment Method:</label>
+        <select required>
+          <option>UPI</option>
+          <option>Credit / Debit Card</option>
+          <option>Net Banking</option>
+        </select>
+        <button type="submit">Proceed to Donate</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CLOTHES DONATION -->
+  <div id="clothes" class="page">
+    <div class="card">
+      <h2>👕 Donate Clothes</h2>
+      <form id="clothesForm">
+        <label>Full Name:</label>
+        <input type="text" required placeholder="Enter your name" />
+        <label>Contact Number:</label>
+        <input type="tel" required placeholder="Enter your phone number" />
+        <label>Type of Clothes:</label>
+        <select required>
+          <option value="">Select</option>
+          <option>Men’s Wear</option>
+          <option>Women’s Wear</option>
+          <option>Children’s Clothes</option>
+          <option>Winter Wear</option>
+          <option>Others</option>
+        </select>
+        <label>Condition of Clothes:</label>
+        <select required>
+          <option value="">Select</option>
+          <option>New</option>
+          <option>Gently Used</option>
+          <option>Used but Clean</option>
+        </select>
+        <label>Pickup Address:</label>
+        <textarea rows="3" placeholder="Enter the address for pickup"></textarea>
+        <button type="submit">Submit Clothes Donation</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TRACK DELIVERIES -->
+  <div id="track" class="page">
+    <div class="card">
+      <h2>🚚 Donation Tracking Dashboard</h2>
+      <p>Monitor the status and delivery routes of all donations. Below is a sample live map and donation list.</p>
+
+      <h3>📍 Delivery Map (Sample)</h3>
+      <iframe 
+        src="https://www.openstreetmap.org/export/embed.html?bbox=77.55%2C12.93%2C77.65%2C12.98&layer=mapnik&marker=12.95%2C77.60">
+      </iframe>
+
+      <h3>📦 Active Deliveries</h3>
+      <table>
+        <tr>
+          <th>Donation ID</th>
+          <th>Donor Name</th>
+          <th>Type</th>
+          <th>Destination</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>#D101</td>
+          <td>Priya Sharma</td>
+          <td>Food (Cooked Meals)</td>
+          <td>Bangalore Urban Shelter</td>
+          <td class="status picked">Picked Up</td>
+        </tr>
+        <tr>
+          <td>#D102</td>
+          <td>Rahul Verma</td>
+          <td>Clothes (Winter Wear)</td>
+          <td>Hope Foundation Center</td>
+          <td class="status pending">Pending</td>
+        </tr>
+        <tr>
+          <td>#D103</td>
+          <td>Ananya Iyer</td>
+          <td>Money (₹5000)</td>
+          <td>Feeding India NGO</td>
+          <td class="status delivered">Delivered</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 No Poverty & Zero Hunger Initiative | Designed for Awareness
+  </footer>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    document.getElementById("foodForm").addEventListener("submit", e => {
+      e.preventDefault();
+      alert("Thank you for pledging to donate food! Our team will contact you soon.");
+      e.target.reset();
+    });
+
+    document.getElementById("moneyForm").addEventListener("submit", e => {
+      e.preventDefault();
+      alert("Thank you for your kind contribution! Every rupee makes a difference.");
+      e.target.reset();
+    });
+
+    document.getElementById("clothesForm").addEventListener("submit", e => {
+      e.preventDefault();
+      alert("Thank you for donating clothes! Your support keeps families warm.");
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
